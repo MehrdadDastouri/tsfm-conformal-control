@@ -1,0 +1,84 @@
+=== PAPER 4 FULL LOCAL BENCHMARK v3 (120 TRAJECTORIES x 12 METHODS) | 93.83s ===
+
+--- 1. OVERALL MEAN ACROSS ALL 120 TRAJECTORIES (6 DOMAINS x 2 BACKBONES x 3 HORIZONS x 2 ALPHAS) ---
+                   cov_err  lce_200  worst200_under  norm_winkler  norm_width    q_tv
+method                                                                               
+Raw                 0.1673   0.1772          0.3634        2.8239      1.0633  0.0000
+Split-CQR           0.0454   0.0719          0.1537        2.8101      2.1906  0.0000
+Rolling-CQR         0.0121   0.0529          0.1681        2.5856      1.7985  0.0032
+NexCP               0.0218   0.0468          0.1618        2.6162      1.7846  0.0098
+Delayed-ACI         0.0126   0.0483          0.1485        2.8761      2.0968  0.0154
+Conformal-PID       0.0039   0.0434          0.1159        3.5479      2.8149  0.0221
+RADC-PID            0.0041   0.0367          0.1153        2.7621      2.0501  0.0250
+Ablation-LinearDC   0.0214   0.0400          0.0865        2.8760      2.2609  0.0244
+Ablation-CDF-DC     0.0184   0.0393          0.1379        2.7569      1.9510  0.0256
+Ablation-NoDC       0.0043   0.0374          0.1137        2.8920      2.1827  0.0258
+Ablation-NoRegime   0.0047   0.0448          0.1325        2.6760      1.9580  0.0091
+Ablation-SingleI    0.0065   0.0360          0.1053        2.8353      2.1456  0.0259
+
+--- 2. DELAY SCALING BY HORIZON (H=12, 24, 48) ---
+                       cov_err  lce_200  worst200_under  norm_winkler    q_tv
+horizon method                                                               
+12      Rolling-CQR     0.0082   0.0409          0.1335        2.1930  0.0029
+        NexCP           0.0128   0.0336          0.1213        2.2111  0.0093
+        Delayed-ACI     0.0052   0.0339          0.1013        2.3544  0.0128
+        Conformal-PID   0.0023   0.0230          0.0789        2.3859  0.0196
+        RADC-PID        0.0029   0.0243          0.0806        2.3280  0.0249
+        Ablation-NoDC   0.0029   0.0237          0.0796        2.3631  0.0257
+24      Rolling-CQR     0.0110   0.0503          0.1631        2.5682  0.0033
+        NexCP           0.0214   0.0447          0.1559        2.5911  0.0101
+        Delayed-ACI     0.0102   0.0449          0.1371        2.8497  0.0154
+        Conformal-PID   0.0031   0.0356          0.1118        3.1963  0.0218
+        RADC-PID        0.0040   0.0344          0.1074        2.7294  0.0254
+        Ablation-NoDC   0.0038   0.0340          0.1058        2.8292  0.0262
+48      Rolling-CQR     0.0171   0.0674          0.2078        2.9956  0.0034
+        NexCP           0.0310   0.0622          0.2084        3.0464  0.0101
+        Delayed-ACI     0.0225   0.0661          0.2071        3.4244  0.0180
+        Conformal-PID   0.0062   0.0716          0.1571        5.0616  0.0250
+        RADC-PID        0.0054   0.0514          0.1580        3.2290  0.0247
+        Ablation-NoDC   0.0061   0.0545          0.1556        3.4836  0.0254
+
+--- 3. BREAKDOWN BY BACKBONE & ALPHA (NATIVE 80% vs TAIL 90% DECILE-CLAMPING) ---
+                                          cov  cov_err  lce_200  worst200_under  norm_winkler  norm_width    q_tv
+backbone          alpha method                                                                                   
+chronos_bolt_base 0.2   Raw            0.7913   0.0441   0.0733          0.1920        1.6225      0.9896  0.0000
+                        Split-CQR      0.7902   0.0391   0.0703          0.1913        1.6456      1.0868  0.0000
+                        Rolling-CQR    0.7923   0.0100   0.0563          0.1703        1.6946      1.0893  0.0019
+                        NexCP          0.7831   0.0170   0.0474          0.1612        1.7291      1.1005  0.0062
+                        Delayed-ACI    0.7947   0.0087   0.0527          0.1648        1.8773      1.2683  0.0083
+                        Conformal-PID  0.7997   0.0045   0.0454          0.1093        2.8437      2.2371  0.0262
+                        RADC-PID       0.8009   0.0040   0.0356          0.1190        1.8971      1.3118  0.0218
+                  0.1   Raw            0.7913   0.1087   0.1146          0.2920        2.2554      0.9896  0.0000
+                        Split-CQR      0.8988   0.0336   0.0560          0.1355        2.2055      1.5679  0.0000
+                        Rolling-CQR    0.8876   0.0135   0.0462          0.1435        2.2533      1.4947  0.0024
+                        NexCP          0.8755   0.0245   0.0443          0.1500        2.3060      1.4847  0.0072
+                        Delayed-ACI    0.8847   0.0157   0.0440          0.1382        2.5313      1.7630  0.0112
+                        Conformal-PID  0.9015   0.0037   0.0388          0.1042        3.1173      2.4640  0.0146
+                        RADC-PID       0.9009   0.0043   0.0358          0.1113        2.4365      1.7744  0.0172
+quantile_patchtst 0.2   Raw            0.5236   0.2764   0.2786          0.4995        3.1288      0.9546  0.0000
+                        Split-CQR      0.8410   0.0663   0.0978          0.1715        3.2877      2.6326  0.0000
+                        Rolling-CQR    0.7921   0.0104   0.0607          0.1945        2.8532      1.9978  0.0047
+                        NexCP          0.7792   0.0208   0.0519          0.1793        2.8746      1.9876  0.0149
+                        Delayed-ACI    0.7908   0.0101   0.0546          0.1548        3.2042      2.3707  0.0240
+                        Conformal-PID  0.8000   0.0035   0.0505          0.1393        3.8032      2.9496  0.0321
+                        RADC-PID       0.7985   0.0040   0.0410          0.1283        3.0125      2.2059  0.0371
+                  0.1   Raw            0.6599   0.2401   0.2423          0.4702        4.2891      1.3194  0.0000
+                        Split-CQR      0.9263   0.0427   0.0635          0.1163        4.1017      3.4752  0.0000
+                        Rolling-CQR    0.8867   0.0145   0.0484          0.1642        3.5413      2.6119  0.0037
+                        NexCP          0.8754   0.0246   0.0437          0.1568        3.5552      2.5655  0.0110
+                        Delayed-ACI    0.8840   0.0161   0.0419          0.1362        3.8917      2.9852  0.0180
+                        Conformal-PID  0.9015   0.0038   0.0390          0.1108        4.4276      3.6091  0.0157
+                        RADC-PID       0.8987   0.0040   0.0344          0.1027        3.7024      2.9084  0.0239
+
+--- 4. PAIRED WILCOXON SIGNED-RANK TESTS (RADC-PID vs BASELINES/ABLATIONS, N=120) ---
+  vs Raw               | Winkler win= 37.5% (p=3.00e-01) | LCE win=100.0% (p=1.97e-21) | CovErr p=2.47e-21 | WorstUnder p=2.09e-20
+  vs Split-CQR         | Winkler win= 19.2% (p=8.17e-08) | LCE win= 96.7% (p=3.98e-21) | CovErr p=9.97e-21 | WorstUnder p=3.82e-04
+  vs Rolling-CQR       | Winkler win=  5.0% (p=5.39e-18) | LCE win= 95.8% (p=4.98e-21) | CovErr p=3.59e-13 | WorstUnder p=1.50e-19
+  vs NexCP             | Winkler win=  4.2% (p=1.25e-20) | LCE win= 95.8% (p=1.29e-19) | CovErr p=1.70e-19 | WorstUnder p=2.46e-19
+  vs Delayed-ACI       | Winkler win= 64.2% (p=2.37e-06) | LCE win= 95.0% (p=5.15e-20) | CovErr p=1.18e-09 | WorstUnder p=1.31e-16
+  vs Conformal-PID     | Winkler win= 85.0% (p=9.81e-17) | LCE win= 59.2% (p=4.92e-05) | CovErr p=1.51e-01 | WorstUnder p=4.87e-01
+  vs Ablation-LinearDC | Winkler win= 96.7% (p=4.51e-21) | LCE win= 74.2% (p=8.46e-10) | CovErr p=1.04e-19 | WorstUnder p=1.26e-20
+  vs Ablation-CDF-DC   | Winkler win= 38.3% (p=2.45e-02) | LCE win= 76.7% (p=6.96e-08) | CovErr p=1.85e-19 | WorstUnder p=9.93e-17
+  vs Ablation-NoDC     | Winkler win=100.0% (p=1.97e-21) | LCE win= 45.0% (p=5.79e-01) | CovErr p=1.42e-01 | WorstUnder p=2.42e-01
+  vs Ablation-NoRegime | Winkler win= 12.5% (p=2.24e-15) | LCE win= 95.0% (p=4.67e-20) | CovErr p=4.47e-03 | WorstUnder p=6.24e-13
+  vs Ablation-SingleI  | Winkler win= 97.5% (p=1.06e-18) | LCE win= 35.0% (p=4.95e-03) | CovErr p=1.09e-06 | WorstUnder p=1.41e-10

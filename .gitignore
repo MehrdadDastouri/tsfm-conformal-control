@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/forecasts_cache/*.tar.gz
+results/forecasts_cache/p4_cache/
+results/benchmark_v1/
+results/benchmark_v2/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*_files/
+.DS_Store
+paper/

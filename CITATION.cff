@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "RADC-PID: Regime-Aware Delay-Compensated Conformal Risk Control for Time-Series Foundation Models"
+message: "If you use this software or benchmark, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Mehrdad
+    family-names: Dastouri
+    orcid: "https://orcid.org/0009-0003-7959-770X"
+repository-code: "https://github.com/MehrdadDastouri/tsfm-conformal-control"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-30"
+keywords:
+  - conformal-prediction
+  - time-series-foundation-models
+  - delayed-feedback-control
+  - distribution-shift
+  - uncertainty-quantification
