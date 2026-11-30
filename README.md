@@ -1,8 +1,10 @@
 # RADC-PID: Regime-Aware Delay-Compensated Conformal Risk Control for Time-Series Foundation Models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24699770.svg)](https://doi.org/10.5281/zenodo.24699770)
+
 Official research codebase for the working paper:
 > **Regime-Aware Delay-Compensated Conformal Risk Control for Time-Series Foundation Models Under Non-Stationary Distribution Shifts**  
-> Mehrdad Dastouri (2026) | ORCID: [0009-0003-7959-770X](https://orcid.org/0009-0003-7959-770X)
+> Mehrdad Dastouri (2026) | ORCID: [0009-0003-7959-770X](https://orcid.org/0009-0003-7959-770X) | Archive DOI: [10.5281/zenodo.24699770](https://doi.org/10.5281/zenodo.24699770)
 
 *(Full working paper manuscript is pending formal preprint indexing and is available upon academic request.)*
 

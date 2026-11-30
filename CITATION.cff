@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0003-7959-770X"
 repository-code: "https://github.com/MehrdadDastouri/tsfm-conformal-control"
 license: MIT
+doi: "10.5281/zenodo.24699770"
 version: "1.0.0"
 date-released: "2026-11-30"
 keywords:
